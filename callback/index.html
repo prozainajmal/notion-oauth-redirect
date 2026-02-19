@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Redirecting to app...</title>
+  <script>
+    // Notion redirects here with ?code=... or ?error=...
+    // Forward the full query string to the app via deep link
+    var target = 'com.example.notionintegration://callback' + window.location.search;
+    window.location.replace(target);
+  </script>
+</head>
+<body>
+  <p>Redirecting to app...</p>
+  <p>If you are not redirected, <a href="#" id="manual">tap here</a>.</p>
+  <script>
+    document.getElementById('manual').href = 'com.example.notionintegration://callback' + window.location.search;
+  </script>
+</body>
+</html>
